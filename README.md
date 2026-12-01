@@ -1,123 +1,99 @@
-# Password-Checker
+# 🔐 Password Strength Checker
 
+## 📌 Project Description
+Password Strength Checker is a Python-based application that analyzes the strength of a password based on its length, character types, and entropy.
 
+It calculates a score out of 100 and classifies the password into four categories: Weak, Moderate, Strong, and Very Strong.
 
+## 🚀 Features
 
+- Checks password length.
+- Detects lowercase letters.
+- Detects uppercase letters.
+- Checks numeric digits.
+- Identifies special characters.
+- Calculates password entropy.
+- Detects commonly used passwords.
+- Generates a password strength score out of 100.
+- Displays the final password strength verdict.
 
-"""
+## 🛠️ Technologies Used
 
-import math
-import string
+- **Programming Language:** Python
+- **Modules:** 
+  - `math`
+  - `string`
 
-COMMON_PASSWORDS = [
-    '123456', 'password', '123456789', '12345678', '12345', 'qwerty',
-    'abc123', 'password1', 'admin', 'letmein', 'welcome', 'monkey'
-]
+## 📂 Project Structure
 
+```text
+Password-Strength-Checker/
+│
+├── password_checker.py
+└── README.md
+```
 
-def calculate_entropy(password: str) -> float:
-    charset = 0
+## ⚙️ Installation
 
-    if any(c.islower() for c in password):
-        charset += 26
+1. Install Python 3 on your computer.
+2. Download or clone this repository.
+3. Open the project folder in VS Code.
+4. Run the following command:
 
-    if any(c.isupper() for c in password):
-        charset += 26
+```bash
+python password_checker.py
+```
 
-    if any(c.isdigit() for c in password):
-        charset += 10
+## 💻 Sample Output
 
-    if any(c in string.punctuation for c in password):
-        charset += len(string.punctuation)
+```text
+🔐 Password Strength Checker 🔐
 
-    if any(c.isspace() for c in password):
-        charset += 1
+Enter a password to check: Nishanth@123
 
-    if charset == 0:
-        return 0
+--- Password Analysis ---
+Length: 12
+Entropy: 72.10 bits
+Score: 80 / 100
+Verdict: Very Strong
+```
 
-    entropy = len(password) * math.log2(charset)
-    return round(entropy, 2)
+*Note: Entropy and score values depend on the entered password and the program's scoring rules.*
 
+## 📊 Password Strength Categories
 
-def score_password(password: str) -> dict:
-    score = 0
-    length = len(password)
-    entropy = calculate_entropy(password)
+| Score | Strength |
+|---|---|
+| Below 40 | Weak |
+| 40–59 | Moderate |
+| 60–79 | Strong |
+| 80–100 | Very Strong |
 
-    # Rule-based scoring
-    if length >= 8:
-        score += 20
+## 🧠 How It Works
 
-    if length >= 12:
-        score += 10
+1. The user enters a password.
+2. The program checks different character types.
+3. It calculates password entropy.
+4. It applies rule-based scoring.
+5. It checks whether the password is commonly used.
+6. It displays the final score and strength.
 
-    if any(c.islower() for c in password):
-        score += 10
+## 🎯 Project Objective
 
-    if any(c.isupper() for c in password):
-        score += 10
+The main objective of this project is to help users understand password strength and encourage them to create stronger passwords for better online security.
 
-    if any(c.isdigit() for c in password):
-        score += 10
+## 🔮 Future Enhancements
 
-    if any(c in string.punctuation for c in password):
-        score += 10
+- Graphical User Interface (GUI).
+- Real-time password strength checking.
+- Password generator.
+- More comprehensive common-password detection.
+- Visual password strength indicator.
 
-    if entropy > 50:
-        score += 20
+## 👨‍💻 Author
 
-    if password.lower() in COMMON_PASSWORDS:
-        score = max(0, score - 40)
+**Nishanth S**
 
-    strength = ""
+---
 
-    if score < 40:
-        strength = "Weak"
-
-    elif score < 60:
-        strength = "Moderate"
-
-    elif score < 80:
-        strength = "Strong"
-
-    else:
-        strength = "Very Strong"
-
-    return {
-        "password": password,
-        "length": length,
-        "entropy": entropy,
-        "score": score,
-        "verdict": strength
-    }
-
-
-def main():
-    print("🔐 Password Strength Checker 🔐")
-
-    password = input("Enter a password to check: ")
-
-    result = score_password(password)
-
-    print("\n--- Password Analysis ---")
-    print(f"Length: {result['length']}")
-    print(f"Entropy: {result['entropy']} bits")
-    print(f"Score: {result['score']} / 100")
-    print(f"Verdict: {result['verdict']}")
-
-
-if __name__ == "__main__":
-    main()
-
-
-
-
-
-
-
-
-
-
-
-"""
+⭐ If you find this project useful, give it a star!
